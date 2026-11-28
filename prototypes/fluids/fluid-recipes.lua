@@ -2,7 +2,7 @@ data:extend({
 {
     type = "recipe",
     name = "water-distillation",
-    category = "chemistry",
+    categories = {"chemistry"},
     icon = "__Better-Energy-production__/graphics/icon/heated-water.png",
     icon_size = 64,
     icon_mipmaps = 4,
@@ -23,7 +23,7 @@ data:extend({
 {
     type = "recipe",
     name = "heated-water",
-    category = "bep-fluids",
+    categories = {"bep-fluids"},
     icon = "__Better-Energy-production__/graphics/fluids/heated-water.png",
     icon_size = 64,
     icon_mipmaps = 4,

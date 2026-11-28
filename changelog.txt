@@ -1,4 +1,9 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.6.4
+Date: 28.11.2026
+  Bugfixes:
+    - Fixed a crash on startup with Factorio 2.1 caused by recipes using the removed "category" field (now "categories")
+---------------------------------------------------------------------------------------------------
 Version: 0.6.2
 Date: 18.10.2025
   Bugfixes:
