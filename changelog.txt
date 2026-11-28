@@ -1,8 +1,12 @@
 ---------------------------------------------------------------------------------------------------
 Version: 0.6.4
 Date: 28.11.2026
+  Changes:
+    - Wave power plant recipe without Krastorio 2 now uses 20 steel plates instead of 10 steel plates + 5 steel beams
   Bugfixes:
     - Fixed a crash on startup with Factorio 2.1 caused by recipes using the removed "category" field (now "categories")
+    - Fixed a crash on startup without Krastorio 2: the wave power plant and big wind turbine no longer require Krastorio 2 items, graphics or collision layers
+    - Fixed the advanced solar panel shadow not being drawn and its overlay being cut off
 ---------------------------------------------------------------------------------------------------
 Version: 0.6.3
 Date: 14.09.2026

@@ -54,18 +54,17 @@ data:extend(
                         width = 116,
                         height = 112,
                         shift = util.by_pixel(-3, 3),
-                    }
-                },
+                    },
                     {
-
                         filename = "__base__/graphics/entity/solar-panel/solar-panel-shadow.png",
                         priority = "high",
-                        width = 112,
-                        height = 90,
+                        width = 220,
+                        height = 180,
+                        scale = 0.5,
                         shift = util.by_pixel(10, 6),
                         draw_as_shadow = true,
                     }
-
+                }
             },
             overlay =
             {
@@ -74,8 +73,9 @@ data:extend(
                     {
                     filename = "__base__/graphics/entity/solar-panel/solar-panel-shadow-overlay.png",
                     priority = "high",
-                    width = 108,
-                    height = 90,
+                    width = 214,
+                    height = 180,
+                    scale = 0.5,
                     shift = util.by_pixel(11, 6),
                     }
                 }

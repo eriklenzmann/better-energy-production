@@ -43,15 +43,15 @@ data:extend({
     collision_box = {{-1.3, -1.1}, {1.3, 1.1}},
     selection_box = {{-1.4, -1.2}, {1.4, 1.2}},
     
-    -- ADDED: Collision mask to interact with the kr_wind_turbine layer
+    -- ADDED: Collision mask to enforce the exclusion zone
     collision_mask = {
-      layers = { item = true, object = true, player = true, water_tile = true, kr_wind_turbine = true }
+      layers = { item = true, object = true, player = true, water_tile = true, bep_exclusion_zone = true }
     },
 
-    -- ADDED: Visual radius using Krastorio 2 assets
+    -- ADDED: Visual radius using base game assets
     radius_visualisation_specification = {
       sprite = {
-        filename = "__Krastorio2Assets__/buildings/wind-turbine/wind-turbine-radius-visualisation.png",
+        filename = "__base__/graphics/entity/small-electric-pole/electric-pole-radius-visualization.png",
         width = 12,
         height = 12,
       },
@@ -90,7 +90,7 @@ data:extend({
     icon = "__Better-Energy-production__/graphics/icon/big-wind-turbine.png",
     icon_size = 32,
     hidden = true,
-    collision_mask = {layers = {kr_wind_turbine = true}},
+    collision_mask = {layers = {bep_exclusion_zone = true}},
     collision_box = {{-8, -8}, {8, 8}}, -- 16x16 area
     picture = {filename = "__core__/graphics/empty.png", size = 1},
     flags = {"not-on-map", "not-selectable-in-game", "placeable-off-grid"},

@@ -6,11 +6,10 @@ data:extend(
         enabled = false,
         ingredients = 
         {
-            {type = "item", name = "steel-plate", amount = 10},
+            {type = "item", name = "steel-plate", amount = 20},
             {type = "item", name = "copper-cable", amount = 20},
             {type = "item", name = "advanced-circuit", amount = 5},
-            {type = "item", name = "engine-unit", amount = 10},
-            {type = "item", name = "kr-steel-beam", amount = 5}
+            {type = "item", name = "engine-unit", amount = 10}
         },
         energy_required = 60,
         results = {
@@ -37,14 +36,14 @@ data:extend(
         max_health = 450,
         place_result = "wave-power-plant",
         corpse = "small-remnants",
-        collision_mask = {layers = {ground_tile=true, train=true, car=true, is_object=true, kr_wind_turbine=true }},
+        collision_mask = {layers = {ground_tile=true, train=true, car=true, is_object=true, bep_exclusion_zone = true }},
         collision_box = {{-0.8, -0.8}, {0.8, 0.8}},
         selection_box = {{-1, -1}, {1, 1}},
         
         -- NEW: Visual radius that shows up when the player is placing the entity
         radius_visualisation_specification = {
             sprite = {
-                filename = "__Krastorio2Assets__/buildings/wind-turbine/wind-turbine-radius-visualisation.png", 
+                filename = "__base__/graphics/entity/small-electric-pole/electric-pole-radius-visualization.png", 
                 width = 12,
                 height = 12,
             },
@@ -84,7 +83,7 @@ data:extend(
         icon = "__Better-Energy-production__/graphics/icon/wave-power-plant.png",
         icon_size = 32,
         hidden = true,
-        collision_mask = {layers = {kr_wind_turbine = true}},
+        collision_mask = {layers = {bep_exclusion_zone = true}},
         -- This is the actual size of the exclusion zone (currently 6x6)
         collision_box = {{-3, -3}, {3, 3}}, 
         picture = {filename = "__core__/graphics/empty.png", size = 1},

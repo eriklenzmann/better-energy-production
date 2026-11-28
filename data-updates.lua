@@ -6,7 +6,7 @@ if mods["space-age"] ~= nil then
   data.raw["electric-energy-interface"]["advanced-wind-turbine"].surface_conditions = {{ property = "pressure", min = 1 }}
   data.raw["electric-energy-interface"]["eco-wind-turbine"].surface_conditions = {{ property = "pressure", min = 1 }}
   data.raw["electric-energy-interface"]["big-wind-turbine"].surface_conditions = {{ property = "pressure", min = 1 }}
-  data.raw["electric-energy-interface"]["wave-power-plant"].collision_mask = {layers = {ground_tile=true, train=true, car=true, is_object=true, lava_tile=true, kr_wind_turbine=true}}
+  data.raw["electric-energy-interface"]["wave-power-plant"].collision_mask = {layers = {ground_tile=true, train=true, car=true, is_object=true, lava_tile=true, bep_exclusion_zone = true}}
 end
 
 if mods["Krastorio2"] and mods["space-exploration"] then
@@ -163,4 +163,30 @@ end
 -- Krastorio 2 Advanced Solar Panel buff
 if mods["Krastorio2"] and data.raw["solar-panel"] and data.raw["solar-panel"]["kr-advanced-solar-panel"] then
   data.raw["solar-panel"]["kr-advanced-solar-panel"].production = "500kW"
+end
+
+-- Krastorio 2: steel beams in the wave power plant recipe, and make the exclusion zones
+-- also interact with K2's own wind turbines (kr_wind_turbine layer)
+if mods["Krastorio2"] then
+  if data.raw.item["kr-steel-beam"] then
+    data.raw.recipe["wave-power-plant"].ingredients = {
+      {type = "item", name = "steel-plate", amount = 10},
+      {type = "item", name = "copper-cable", amount = 20},
+      {type = "item", name = "advanced-circuit", amount = 5},
+      {type = "item", name = "engine-unit", amount = 10},
+      {type = "item", name = "kr-steel-beam", amount = 5}
+    }
+  end
+
+  if data.raw["collision-layer"] and data.raw["collision-layer"]["kr_wind_turbine"] then
+    local function add_kr_layer(prototype)
+      if prototype and prototype.collision_mask and prototype.collision_mask.layers then
+        prototype.collision_mask.layers["kr_wind_turbine"] = true
+      end
+    end
+    add_kr_layer(data.raw["electric-energy-interface"]["wave-power-plant"])
+    add_kr_layer(data.raw["electric-energy-interface"]["big-wind-turbine"])
+    add_kr_layer(data.raw["simple-entity"]["wave-power-plant-collision"])
+    add_kr_layer(data.raw["simple-entity"]["big-wind-turbine-collision"])
+  end
 end
