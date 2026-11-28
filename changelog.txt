@@ -4,6 +4,24 @@ Date: 28.11.2026
   Bugfixes:
     - Fixed a crash on startup with Factorio 2.1 caused by recipes using the removed "category" field (now "categories")
 ---------------------------------------------------------------------------------------------------
+Version: 0.6.3
+Date: 14.09.2026
+  Info:
+    - Updated to Factorio 2.1 (requires base >= 2.1.0)
+  Features:
+    - Wave power plants are now affected by the dynamic wind speed setting at half volatility (60-100% of base output)
+    - Added exclusion zones for the big wind turbine (16x16) and the wave power plant (6x6), shown with a radius visualisation while placing
+    - Krastorio 2: buffed the K2 advanced solar panel to 500kW
+  Changes:
+    - Reworked dynamic wind speed: output now fluctuates between 20-100% (25% calm 20-50%, 45% moderate 51-85%, 30% high 86-100%)
+    - Renamed the "Dynamic Wind Speed" setting to "Dynamic Wind and Wave Power"
+    - Wave power plant: output reduced from 925kW to 250kW; recipe changed to 10 steel plate, 20 copper cable, 5 advanced circuit, 10 engine unit, 5 steel beam
+    - Advanced solar panel: output reduced from 175kW to 150kW, slightly smaller collision box
+    - Slowed down the smart solar panel animation
+  Bugfixes:
+    - Fixed the build event handlers overwriting each other, which broke either dynamic wind or the smart solar panel
+    - Turbines are now also registered when built by scripts (script_raised_built)
+---------------------------------------------------------------------------------------------------
 Version: 0.6.2
 Date: 18.10.2025
   Bugfixes:
